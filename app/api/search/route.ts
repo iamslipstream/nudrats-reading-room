@@ -2,9 +2,6 @@ import { NextRequest, NextResponse } from "next/server";
 import { getCozyPicks } from "@/lib/gemini";
 import { enrichWithPlaces } from "@/lib/google-places";
 
-export const runtime = "nodejs";
-export const dynamic = "force-dynamic";
-
 export async function GET(req: NextRequest) {
   const city = req.nextUrl.searchParams.get("city")?.trim();
   if (!city) {
